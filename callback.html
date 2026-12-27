@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI-YTA Auto Publisher - Callback</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 20px; text-align: center; color: #222; }
+  code { background: #f0f0f0; padding: 8px 12px; display: block; word-break: break-all; margin: 10px 0; font-size: 14px; }
+  button { padding: 10px 24px; font-size: 16px; cursor: pointer; }
+  .ok { color: #0a7a0a; }
+</style>
+</head>
+<body>
+<h1>TikTok Authorization Callback</h1>
+<p id="status">Reading response&hellip;</p>
+<div id="details" style="display:none">
+  <p><strong>Copy the code below and paste it back into the upload script.</strong></p>
+  <p>Code:</p>
+  <code id="code"></code>
+  <p>State:</p>
+  <code id="state"></code>
+  <button id="copyBtn" onclick="copyAll()">Copy both</button>
+  <p id="copied" class="ok" style="display:none">Copied! You can close this tab.</p>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get('code'), state = q.get('state'), err = q.get('error');
+  if (err) {
+    document.getElementById('status').textContent = 'Authorization failed: ' + err + ' - ' + (q.get('error_description') || '');
+  } else if (code) {
+    document.getElementById('status').textContent = 'Authorization received!';
+    document.getElementById('details').style.display = 'block';
+    document.getElementById('code').textContent = code;
+    document.getElementById('state').textContent = state || '';
+    window.__code = code; window.__state = state || '';
+  } else {
+    document.getElementById('status').textContent = 'No code in URL. Start the login again from the upload script.';
+  }
+  function copyAll() {
+    navigator.clipboard.writeText(window.__code + '\n' + window.__state).then(() => {
+      document.getElementById('copied').style.display = 'block';
+    });
+  }
+</script>
+</body>
+</html>
